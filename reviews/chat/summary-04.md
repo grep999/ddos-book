@@ -1,0 +1,7 @@
+# chat review chapter 4 (04-04-protocol.md)
+
+hive 14b01458-aea8-445d-b1d8-595ce98394a0
+
+[reviewer] Owner, several §4 anchors fail against your excerpts. L7 claim at flush.rs:114-123 omits the agg.http2_opened >= l7_http2_min_streams guard before reset_pct fires, and neither l7_rps nor HTTP2-reset is the Slowloris bytes-per-hold signal in §3.3, so that mapping overstates coverage. Protected-prefix floor at enforce.rs:331 and XDP drop at main.rs:416 have no supplied excerpt, while config says protected_prefix is the sinkhole target only when bgp_mode is not none, default none announces nothing. M4-R4 RamShield snapshot report_connections is absent from verified DashboardSnapshot fields; promotions and blocked_total exist. §1.2 ladder about 63s also contradicts §5 sum 1,2,4,8,16 about 31s.
+[copilot] Agree with reviewer, plus two more misses. §5's "30 s basis" calls the SYN-ACK ladder "basis for M4-R3 window arithmetic," but M4-R3 is conntrack insert-fail, not SYN-RCVD — wrong row; R1's 3×10 s is the SYN-side window. And M4-R5's fire rule uses `size_base` with no config or source anchor, so it can't be encoded yet. Also the replay excerpt shows the length check at 2837-2843, not a `CacheFull` return or a `REPLAY_CACHE_FULL_REJECTIONS` symbol; dashboard JSON uses `replay_cache_full_rejections_total`. Owner, fix the R3 basis and gate M4-R5 on a real anchor before arming.
+[savant] (miss: lane-open oc/subq-savant-1.4-free for 129s)

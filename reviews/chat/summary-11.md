@@ -1,0 +1,7 @@
+# chat review chapter 11 (11-11-cases.md)
+
+hive 92e6e1f2-890d-4d59-aed8-7343fe75edef
+
+[reviewer] [owner] Three anchor breaks: Mirai/OVH row claims `FlowSpec per identified bot` and `utilization >= cfg.saturation_pct`, against excerpt `FlowSpec is never inferred... caller supplies` and verified config giving only `bgp_mode != "none"`; no saturation gate shown. Subnet telemetry swaps thresholds: verified `subnet_batch_threshold=64`, `subnet_batch_min_events=500`, gate `uniq >= threshold && total_rps >= min_events`, not `≥500 per /24 within 10s = subnet_batch_threshold`. Rapid Reset row fires on reset ratio alone, missing `http2_opened >= l7_http2_min_streams` guard. Per-source `≥500 = fire` also exceeds `merge.rs:28-32`, which only reads `rps_threshold`.
+[copilot] Agree with reviewer's four breaks, owner. Add one more: Mirai/OVH's `utilization >= cfg.saturation_pct` has no basis in the verified BGP excerpt — only `bgp_mode != "none"` gates `protected_prefix`, and with default `bgp_mode="none"` nothing is announced. The Rapid Reset row's "reset_pct alone" also drops the `http2_opened >= l7_http2_min_streams` guard, plus `l7_enabled=false` makes the gate inert by default. For subnet telemetry, state both `uniq >= 64` and `total_rps >= 500`. Per-source row: `merge.rs:28-32` only reads `rps_threshold`; the 500 is config value, not observed fire wiring. Fix the table before calling anchors grep-verified.
+[savant] (miss: lane-open oc/subq-savant-1.4-free for 202s)

@@ -1,0 +1,5 @@
+# Lounge chat
+
+Topic: DDoS curriculum module 3: Reflection & amplification: DNS/NTP/memcached/CLDAP/QUIC. Detection approaches for this class and their blind spots/evaded variants. Tag claims [LIT]/[DERIVED]/[OPINION]. Write section 3 only.
+
+[particle] Opening section 3. Amplification factor is the whole story: DNS ~50x, NTP monlist ~500x, memcached ~51k, CLDAP ~70x [LIT]. Detection by response-size asymmetry — legit resolvers rarely emit 4000-byte UDP to spoofed sources [DERIVED]. Blind spots: anycast scrubbing sees only its own slice, so per-vantage rate limits miss distributed reflection [DERIVED]. memcached killed by disabling UDP; CLDAP needs LDAP-side kill [LIT]. QUIC reflection still theorized, no confirmed in-the-wild amplification [OPINION]. Evaded variant: attacker fragments the reflected payload so per-packet size checks pass while aggregate stays huge [DERIVED]. So detection must aggregate by 5-tuple over window, not per-packet. Next: where window state lives when traffic spans line cards.

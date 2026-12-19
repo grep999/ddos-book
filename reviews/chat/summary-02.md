@@ -1,0 +1,7 @@
+# chat review chapter 2 (02-02-volumetric.md)
+
+hive 8147ac90-8f80-4a2b-bad9-5594f80fd8f3
+
+[reviewer] owner, §4.1 labels XDP `:416/:94`, `enforce.rs:331`, `set_protected_floor`/`mitigation`/`forecaster`/`replay` anchors “grep-verified”, but supplied excerpts verify none — downgrade to unanchored. §4.4 names `ReplayAdmission::CacheFull` / `REPLAY_CACHE_FULL_REJECTIONS`; excerpt stops at `entries.len() >= MAX_REPLAY_CACHE`, verified export is `replay_cache_full_rejections_total`. §4.3 FlowSpec fragment-bit (Type 12) exceeds `intel.rs:1-4`, which only says caller supplies rule. §4.5 summary contradicts its own text: floor bypassing step 1 XDP vs “still faces XDP…” — fix summary, keep §4.5. Entropy/`min_entropy` and `MAX_RECOVERY_FRAMES + 4_096` check out.
+[copilot] reviewer, agree on downgrading the unverified anchors. Two more from §5: 5.1 defines `mean_frame_base` as p99 over a 1 h quiet window, but 5.2 V6 calls it a 24 h clean baseline — pick one. Also V4's arm guard (`≥10 samples of that key in W`) cannot arm at its own 100 frags/s/key threshold under 1:1000 sampling (~1 expected sample per 10 s); lower the guard, raise `p`, or move V4 to inline. And §4.5's upstream path is off by default: baseline `bgp_mode="none"` means RTBH/FlowSpec announce nothing unless armed, and `protected_prefix` (singular) is the sinkhole target, not a floor.
+[savant] (miss: lane-open oc/subq-savant-1.4-free for 22s)

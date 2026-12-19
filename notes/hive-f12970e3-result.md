@@ -1,0 +1,5 @@
+# Lounge chat
+
+Topic: DDoS curriculum module 3: Reflection & amplification: DNS/NTP/memcached/CLDAP/QUIC. Mechanics only: exactly how this attack class works, its parameters, traffic pattern, typical scale. Dense, expert register. Tag claims [LIT]/[DERIVED]/[OPINION]. Write section 1 only, complete sentences, end cleanly.
+
+[particle] Section 1 opens on the asymmetry itself: attacker spends one spoofed-source datagram, reflector returns a large payload to victim, so amplification factor is response-bytes over query-bytes and reflection needs no handshake at all.[LIT] Named ceilings: DNS `ANY` ~60–70x, CLDAP ~56–70x, NTP `monlist` 556x, memcached worst case ~51,200x.[LIT] QUIC inverts the pattern — small factor, abused less for volume than for token/address-validation state.[DERIVED] Traffic pattern is uniform: one victim prefix, hundreds of thousands of distinct reflectors, no per-source state to rate-limit against.[LIT] Scale follows directly — memcached hit 1.7 Tbps at GitHub in 2018, NTP ~400 Gbps.[LIT] [OPINION] Factor alone is the wrong metric; aggregate egress across the reflector pool is.

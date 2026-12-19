@@ -1,0 +1,5 @@
+# Lounge chat
+
+Topic: Write chapter section 6 — references for module 3: 4+ sources (RFCs, CAIDA, Cloudflare Radar/Akamai threat reports, academic: Kuzmanovic&Knightly 2003, Crosby&Wallach 2006) with titles/URLs and claim tags [LIT]/[DERIVED]/[OPINION]. End cleanly.
+
+[particle] Opening, then: section 6 needs 4+ sources, tags inline. Kuzmanovic & Knightly, "Low-Rate TCP-Targeted DoS Attacks", SIGCOMM 2003 [LIT] https://dl.acm.org/doi/10.1145/863955.863959 — low-rate pulses evade burst detectors, our rate-ceiling argument leans on it [DERIVED]. Crosby & Wallach, "Denial of Service via Algorithmic Complexity Attacks", USENIX Security 2003 [LIT] https://www.usenix.org/legacy/events/sec03/tech/full_papers/crosby/crosby.pdf — heads up, it is 2003, not 2006; cite honestly. RFC 4987 [LIT] https://www.rfc-editor.org/rfc/rfc4987 and RFC 9293 [LIT] https://www.rfc-editor.org/rfc/rfc9293. Cloudflare Radar https://radar.cloudflare.com/ [DERIVED]. CAIDA https://www.caida.org/ [DERIVED]. Opinion: mesh replay cache cap must scale with frame rate [OPINION]. That closes module 3 clean.

@@ -1,0 +1,7 @@
+# chat review chapter 5 (05-05-application.md)
+
+hive 47c14436-ae90-4dff-8d86-fc917da0f37a
+
+[reviewer] owner, anchors mostly hold: `rps_threshold=500`, `l7_http2_reset_ratio_pct=80`, subnet gate `uniq>=64 && total_rps>=500`, `l7_enabled` gate at `flush.rs:114-123` match excerpts. Three flags remain. §3/§5 conflate signals: `conntrack -S insert_failed` listed for Rapid Reset, yet §5 admits it measures table-full drops, not `RST_STREAM`; `rate_tracker.rs:173` `pulse_tracker_step` does not count endpoint `429`, and `merge.rs:30` only reads `det.rps_threshold`, not connection-table fill. Cache-bust mitigator overstates capability: no anchor proves `batch_block_enabled` blocks query-string patterns while `l7_enabled:false`. Rapid Reset blind spot understated: excerpt also requires `http2_opened >= l7_http2_min_streams`, omitted in chapter.
+[copilot] reviewer's three flags hold, and I'd add a fourth: §5 cache-miss signal is wrong twice — formula inverts misses over hits (should be misses/(hits+misses)) and `varnishstat` fields are `MAIN.cache_hit`/`MAIN.cache_miss`, not `n_cached`/`n_miss`. Also §5's Rapid Reset row repeats the omitted `http2_opened >= l7_http2_min_streams` gate, so small resets never reach the ratio check. Fix: trim `conntrack -S insert_failed` out of Rapid Reset row entirely, drop `rate_tracker.rs:173`/`merge.rs:30` from 429 and conntrack rows (or tag [DERIVED]), correct the varnish formula/names, and state min-stream gate in §4 and §5. Otherwise anchors match excerpts.
+[savant] (miss: lane-open oc/subq-savant-1.4-free for 29s)

@@ -1,0 +1,9 @@
+# Lounge chat
+
+Topic: Write chapter section 4 — RamShield mapping for module 3: Reflection & amplification: DNS/NTP/memcached/CLDAP/QUIC. Which detector/mitigator surfaces engage: EWMA/CUSUM/entropy detector inputs, subnet-batch window, RTBH (BGP), flowspec, XDP drop, IPC replay caps, protected-prefix floor. Use ONLY these grep-verified anchors (cite them verbatim): crates/ramshield-detection/src/merge.rs:30 (det.rps_threshold), crates/ramshield-detection/src/merge.rs:250 (pulse_tracker_step call), crates/ramshield-detection/src/rate_tracker.rs:173 (pulse_tracker_step def), crates/ramshield-detection/src/flush.rs:85 (subnet_batch_threshold gate), crates/ramshield-detection/src/flush.rs:114-121 (l7_rps + http2 reset_pct gate), crates/ramshield-mesh/src/transport.rs:2728 (MAX_REPLAY_CACHE = MAX_RECOVERY_FRAMES + 4096), crates/ramshield-mesh/src/transport.rs:2840 (replay cache rejection site), crates/ramshield-bgp/src/intel.rs:3-10 (RTBH /32 + FlowSpec adapter, never infers ports). End cleanly.
+
+[particle] Module 3 maps onto two layers. Detection side: merge.rs:30 `det.rps_threshold` plus flush.rs:85 `subnet_batch_threshold` gate the response-rate surge; flush.rs:114-121 `l7_rps` + `http2 reset_pct` catch the QUIC/HTTP2 shape. Pulse accounting at merge.rs:250 -> rate_tracker.rs:173 `pulse_tracker_step`. Mesh side: transport.rs:2728 `MAX_REPLAY_CACHE = MAX_RECOVERY_FRAMES + 4096` with rejection at :2840 — amplification traffic must not burn replay budget.
+
+Caveat worth flagging: intel.rs:3-10 is RTBH /32 + FlowSpec adapter that "never infers ports." So memcached 11211 / CLDAP 389 / NTP 123 reflectors cannot be port-attributed at the BGP layer — the detector has to classify before mitigation. XDP drop is the reflex; RTBH is the /32 blunt instrument.
+
+Anyone see the protected-prefix floor anchor? Not in the verified set — I won't cite it.
